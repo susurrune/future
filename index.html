@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未来 · FUTURE</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface-2: #181820;
+    --border: #222230;
+    --text: #e0e0e8;
+    --text-dim: #8888a0;
+    --accent: #6c5ce7;
+    --accent-2: #00cec9;
+    --accent-glow: rgba(108, 92, 231, 0.15);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --nav-height: 60px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Ambient bg */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(108,92,231,0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(0,206,201,0.02) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(108,92,231,0.02) 0%, transparent 50%);
+    z-index: -1;
+    animation: bgShift 30s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-2%, -1%) rotate(3deg); }
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+  }
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .nav-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 1px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    font-family: var(--font-mono);
+  }
+  .hero-title {
+    font-size: clamp(56px, 12vw, 120px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -3px;
+    background: linear-gradient(135deg, #e0e0e8 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .hero-desc {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 520px;
+    line-height: 1.8;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-dim), transparent);
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Section */
+  .section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 120px 40px;
+  }
+  .section-header {
+    margin-bottom: 60px;
+  }
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .section-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-desc {
+    color: var(--text-dim);
+    font-size: 16px;
+    max-width: 600px;
+  }
+
+  /* Content blocks */
+  .content-block {
+    margin-bottom: 48px;
+  }
+  .content-block:last-child { margin-bottom: 0; }
+  .content-block h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .content-block p {
+    color: var(--text-dim);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .content-block p:last-child { margin-bottom: 0; }
+
+  .pullquote {
+    border-left: 2px solid var(--accent);
+    padding: 20px 24px;
+    margin: 32px 0;
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-style: normal;
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+
+  /* Card grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 32px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+    transform: translateY(-2px);
+  }
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* Timeline */
+  .timeline {
+    margin: 32px 0;
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+    padding-left: 20px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    outline: 1px solid var(--accent);
+  }
+  .timeline-year {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-2);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .timeline-item h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .timeline-item p {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 32px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  tbody tr:hover td {
+    background: var(--surface);
+  }
+
+  /* Separator */
+  .separator {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 48px auto;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  /* Mobile nav */
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0; right: 0;
+      background: rgba(10,10,15,0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    .section { padding: 80px 24px; }
+    .hero-title { font-size: clamp(40px, 15vw, 72px); }
+    .section-title { font-size: 28px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">⟁ 未来</div>
+  <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active">序章</a></li>
+    <li><a href="#core">内核</a></li>
+    <li><a href="#ability">能力</a></li>
+    <li><a href="#world">世界</a></li>
+    <li><a href="#action">行动</a></li>
+  </ul>
+  <div class="nav-indicator" id="navIndicator" style="width:0;left:0;"></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <p class="hero-sub">2026 · 一个关于时间的命题</p>
+  <h1 class="hero-title">未来</h1>
+  <p class="hero-desc">
+    成为更有内核、更有能力的人，<br>
+    在一个正在加速的世界里。
+  </p>
+  <div class="hero-scroll">向下探索</div>
+</section>
+
+<!-- Chapter 1: 内核 -->
+<section class="section" id="core">
+  <div class="section-header">
+    <p class="section-number">第一章</p>
+    <h2 class="section-title">成为 <em>内核</em> 稳固的人</h2>
+    <p class="section-desc">在信息洪流与不确定性中，什么才是你不可动摇的根基。</p>
+  </div>
+
+  <div class="content-block">
+    <h3>内核是什么</h3>
+    <p>内核不是性格，不是知识量，甚至不是技能——内核是一个人在混乱中依然能稳定运作的底层系统。就像操作系统，不论上层跑什么应用，内核始终控制着内存、进程、与外部世界的交互。</p>
+    <p>有内核的人，面对变化时不慌乱，面对噪音时不迷失，面对压力时不崩溃。不是因为ta足够强大，而是因为ta知道自己运行的底层逻辑。</p>
+  </div>
+
+  <div class="pullquote">
+    人这一生最重要的能力，不是解决问题的能力，而是不让自己崩溃的能力。
+    <cite>—— 借一种古老智慧的语气</cite>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">⚖️</span>
+      <h4>自我认知</h4>
+      <p>清楚自己的价值观、边界、优势与盲区。内核不稳的人不知道自己想要什么，内核稳固的人知道什么可以妥协、什么不可妥协。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔄</span>
+      <h4>元认知</h4>
+      <p>能跳出自己观察自己的思维过程。觉察情绪、审视偏见、纠正判断。这是所有能力中少有的"递归能力"——对思考本身进行思考。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎯</span>
+      <h4>长期主义</h4>
+      <p>不被短期波动牵着走，建立以年为单位的目标和以十年为单位的方向。内核稳固的人，允许自己慢慢来，因为ta知道自己要去哪里。</p>
+    </div>
+  </div>
+
+  <div class="content-block" style="margin-top: 40px;">
+    <h3>如何构建内核</h3>
+    <p><strong>第一，建立决策框架。</strong> 面对任何重要的选择，不要凭感觉，而是用一套自己的决策标准：这件事五年后还重要吗？它是在建设还是在消耗？它符合我的方向吗？框架越清晰，决策越少内耗。</p>
+    <p><strong>第二，主动创造孤独时间。</strong> 内核是在独处中生长的。每天留出至少 30 分钟不看屏幕、不输入信息——只是思考、书写、或什么都不做。这是你的"系统整理碎片"时间。</p>
+    <p><strong>第三，对抗多巴胺经济。</strong> 这个时代最值钱的不是注意力，而是<em>不受干扰的注意力</em>。训练自己进入心流的能力，一次只做一件事，把深度工作当成日常修行。</p>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- Chapter 2: 能力 -->
+<section class="section" id="ability">
+  <div class="section-header">
+    <p class="section-number">第二章</p>
+    <h2 class="section-title">成为 <em>更有能力</em> 的人</h2>
+    <p class="section-desc">未来需要的能力清单，以及如何系统地构建它们。</p>
+  </div>
+
+  <div class="content-block">
+    <h3>未来十年最重要的七种能力</h3>
+    <p>AI 不会取代人类，但会用 AI 的人类会取代不会用的人类。以下是未来能力图谱的核心板块：</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h4>AI 协作能力</h4>
+      <p>不是学写 prompt，而是学会把 AI 当作思维的外延。知道什么交给 AI、什么留给自己、如何验证 AI 的输出。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📚</span>
+      <h4>快速学习能力</h4>
+      <p>建立"学习引擎"：选题 → 找高质量材料 → 骨架阅读 → 实践验证 → 输出教给别人。这个流程练熟了，学任何东西都很快。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔗</span>
+      <h4>跨学科思维</h4>
+      <p>未来最值钱的是连接不同领域的能力。学一点经济学理解激励，学一点生物学理解系统，学一点物理学理解约束。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎙️</span>
+      <h4>表达与说服</h4>
+      <p>信息越多，能清晰表达的人越稀缺。写作、演讲、谈判——这些是杠杆率极高的能力，值得投入大量时间。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌐</span>
+      <h4>跨文化能力</h4>
+      <p>世界依然在全球化，只是方式变了。能用英语深度交流、理解不同文化语境、在多元环境中协作——这仍然是顶级稀缺能力。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚙️</span>
+      <h4>系统思维</h4>
+      <p>能看见事物之间的因果链、反馈回路和延迟效应。不只看事件本身，而是理解事件所处的系统结构。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔥</span>
+      <h4>复原力</h4>
+      <p>不是不失败，而是失败后能快速反弹的能力。主动把自己放在有适度压力的环境中，让抗压能力像肌肉一样生长。</p>
+    </div>
+  </div>
+
+  <div class="content-block" style="margin-top: 40px;">
+    <h3>能力构建的系统</h3>
+    <p>不要同时追所有能力。选一个"能力北极星"——你最想要的那个能力，然后把它拆解成日常的微行动。每天 30 分钟，坚持 6 个月，你会惊讶于自己的变化。</p>
+    <p>关键不是"学了多少"，而是"有多少真正变成了你的一部分"。知识变成能力只有一条路：<em>在真实场景中反复使用</em>。</p>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- Chapter 3: 世界 -->
+<section class="section" id="world">
+  <div class="section-header">
+    <p class="section-number">第三章</p>
+    <h2 class="section-title"><em>未来的世界</em> 正在形成</h2>
+    <p class="section-desc">2040 年不远了。以下是一些正在发生的趋势切片。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="timeline-year">2026 — 2028</p>
+      <h4>AI 全面嵌入工作流</h4>
+      <p>AI 不再是"工具"，而是"协作者"。每个知识工作者都有 AI Agent。区别不在于你有没有用 AI，而在于你用得多深、多系统。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-year">2028 — 2030</p>
+      <h4>个人品牌即职业保险</h4>
+      <p>"公司人"模式进一步瓦解。每个人都需要有自己的"公众作品"和"专业身份"。不上班但工作的人成为主流群体之一。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-year">2030 — 2035</p>
+      <h4>虚实融合常态化</h4>
+      <p>空间计算、脑机接口初步商用、全息远程呈现成为标准会议方式。物理距离的意义被重新定义，"在这里"的概念变得模糊。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-year">2035 — 2040</p>
+      <h4>能源与气候新平衡</h4>
+      <p>聚变能源开始商用，碳捕获技术成熟，城市形态发生根本变化。气候适应成为全球基础设施投资的核心议题。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-year">2040+</p>
+      <h4>人机共生新阶段</h4>
+      <p>人类与智能系统的关系不再是"使用"与"被使用"。新的伦理框架、新的教育体系、新的社会契约需要建立。</p>
+    </div>
+  </div>
+
+  <div class="content-block" style="margin-top: 40px;">
+    <h3>这个世界在奖励什么样的人</h3>
+    <p>未来的世界不会均匀地变好或变坏——它会对某些人越来越友好，对另一些人越来越苛刻。这个分水岭不是由出身决定的，而是由以下三个因素：</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">📡</span>
+      <h4>信息代谢能力</h4>
+      <p>能快速筛选、消化、应用新信息的人，会在任何变革中占据先机。信息代谢慢的人，会越来越焦虑。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧩</span>
+      <h4>整合创造能力</h4>
+      <p>把不同领域的东西拼成新东西——这可能是人类最后的壁垒。AI 擅长优化，但不擅长"从零到一"的跨界整合。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <h4>信任构建能力</h4>
+      <p>在一个 AI 能伪造一切的世界，真实的信任反而更珍贵。能让人信任你，是你最重要的社会资本。</p>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- Chapter 4: 行动 -->
+<section class="section" id="action">
+  <div class="section-header">
+    <p class="section-number">第四章</p>
+    <h2 class="section-title"><em>从今天</em> 开始的未来</h2>
+    <p class="section-desc">未来不是一个遥远的日期——它从你读完这句话开始。</p>
+  </div>
+
+  <div class="content-block">
+    <h3>现在就做的五件事</h3>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>行动</th>
+          <th>时间</th>
+          <th>为什么重要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>写一份"个人说明书"</td>
+          <td>本周内</td>
+          <td>你的价值观、优势、盲区、边界——写下来才清晰</td>
+        </tr>
+        <tr>
+          <td>选一个能力北极星</td>
+          <td>本月内</td>
+          <td>从七种能力中选一个，制定 6 个月计划</td>
+        </tr>
+        <tr>
+          <td>建立信息管道系统</td>
+          <td>本周内</td>
+          <td>淘汰低质信息源，建立定向高质量输入</td>
+        </tr>
+        <tr>
+          <td>开始一个公开项目</td>
+          <td>本月内</td>
+          <td>不管多小，发布出去，让作品替你说话</td>
+        </tr>
+        <tr>
+          <td>每天留 30 分钟空白</td>
+          <td>今天开始</td>
+          <td>不看屏幕，只是思考或书写——你的内核在这里生长</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pullquote" style="margin-top: 48px;">
+    未来不是等来的。未来是你每一个选择的叠加。成为什么样的人，就是你现在选择做什么样的事。
+  </div>
+
+  <div class="content-block" style="margin-top: 48px;">
+    <p>这本书没有最后一章，因为你的故事还在写。把这个项目 fork 出去，改写成你自己的版本——未来本来就该是自己的。</p>
+  </div>
+</section>
+
+<footer>
+  <p>未来 · FUTURE</p>
+  <span>⟁ 始于 2026，但永远不会结束</span>
+</footer>
+
+<script>
+// Navigation active state & indicator
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('.section, .hero');
+const indicator = document.getElementById('navIndicator');
+const mobileToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('navLinks');
+
+mobileToggle.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+  });
+});
+
+function updateNav() {
+  let current = 'hero';
+  sections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top <= 200) {
+      current = sec.id || 'hero';
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+  });
+
+  const activeLink = document.querySelector(`.nav-links a[href="#${current}"]`);
+  if (activeLink && indicator) {
+    const linkRect = activeLink.getBoundingClientRect();
+    const navRect = activeLink.closest('nav').getBoundingClientRect();
+    indicator.style.width = linkRect.width + 'px';
+    indicator.style.left = (linkRect.left - navRect.left) + 'px';
+  }
+}
+
+window.addEventListener('scroll', updateNav, { passive: true });
+window.addEventListener('resize', updateNav);
+updateNav();
+
+// Smooth scroll offset for fixed nav
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      window.scrollTo({
+        top: target.offsetTop - offset,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

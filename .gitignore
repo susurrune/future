@@ -1,0 +1,6 @@
+*.bat
+*.cjs
+*.py
+__check.*
+deploy_complete.*
+mcp-*
